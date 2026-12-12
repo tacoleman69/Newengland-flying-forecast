@@ -1,0 +1,70 @@
+<!doctype html><html lang='en'><head><meta charset='utf-8'>
+<meta name='viewport' content='width=device-width,initial-scale=1'>
+<title>Flight report - New England Flying Forecast</title>
+<link rel='icon' type='image/svg+xml' href='icon.svg'><style>
+body{font-family:-apple-system,Segoe UI,Arial,sans-serif;margin:0;background:#f6f7f9;color:#1d2329;font-size:15px;line-height:1.45}
+header{background:#14261D;color:#FDEBD3;padding:12px 18px;display:flex;align-items:center;gap:14px}
+header img{width:56px;height:56px} header h1{margin:0;font-size:24px}
+header a{margin-left:auto;color:#FDEBD3;border:1px solid #FDEBD3;border-radius:6px;padding:6px 12px;text-decoration:none;font-size:14px}
+main{max-width:520px;margin:auto;padding:8px 18px 40px}
+section{background:#fff;border-radius:10px;box-shadow:0 1px 3px #0002;padding:16px 20px;margin:16px 0}
+p{margin:0 0 10px;color:#4a5866}
+form{display:flex;flex-direction:column;gap:14px}
+label{display:flex;flex-direction:column;gap:5px;font-weight:600;font-size:14px}
+input,select,textarea{font:inherit;font-size:16px;font-weight:400;border:1px solid #b9c4cf;border-radius:8px;padding:10px 12px;background:#fff;color:#1d2329;box-sizing:border-box;width:100%}
+textarea{min-height:140px;resize:vertical}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+button{font:inherit;font-size:17px;font-weight:700;border:0;border-radius:8px;padding:13px;background:#14261D;color:#FDEBD3;cursor:pointer}
+button[disabled]{opacity:.6}
+.err{color:#a3261b;font-weight:700;font-size:14px;margin:0}
+.hp{position:absolute;left:-5000px}
+#thanks{text-align:center;padding:40px 10px}
+#thanks h2{margin:12px 0 6px}
+</style></head><body>
+<header><img src='logo.svg' alt=''><h1>Flight report</h1><a href='index.html'>Back to forecast</a></header>
+<main><section>
+<div id='formwrap'>
+<p>How did the day go, and did the forecast match? Every field is needed.</p>
+<form id='fr' novalidate>
+<label>Name<input name='name' autocomplete='name' required></label>
+<label>Email<input name='email' type='email' autocomplete='email' required></label>
+<div class='two'>
+<label>Date flown<input name='date' type='date' required></label>
+<label>Site<select name='site' required><option value=''>Pick a site</option><option value='ascutney_north'>Ascutney North (NW PG launch)</option><option value='ascutney_south'>Ascutney South (South Launch)</option><option value='burke'>Burke Mt</option><option value='cannon'>Cannon Mt</option><option value='mohawk_trail'>Mohawk Trail (North Adams)</option><option value='morningside'>Morningside Flight Park</option><option value='mt_brace'>Mt Brace</option><option value='greylock'>Mt Greylock</option><option value='moosilauke'>Mt Moosilauke</option><option value='mt_tom'>Mt Tom</option><option value='mt_washington'>Mt Washington</option><option value='wellfleet'>Our coastal site</option><option value='sugarbush'>Sugarbush</option><option value='west_rutland'>West Rutland</option><option value='other'>Other</option></select></label>
+</div>
+<label>Comments / notes<textarea name='notes' required placeholder='Lift, wind, top of lift, how it compared with the forecast'></textarea></label>
+<input class='hp' name='website' tabindex='-1' autocomplete='off' aria-hidden='true'>
+<p class='err' id='err' role='alert' hidden></p>
+<button type='submit' id='send'>Submit</button>
+</form></div>
+<div id='thanks' hidden>
+<svg aria-hidden='true' width='60' height='60' viewBox='0 0 24 24' fill='none' stroke='#2e7d32' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><circle cx='12' cy='12' r='10'/><path d='M7 12.5l3.2 3.2L17 9'/></svg>
+<h2>Thanks for the flight report!</h2>
+<p>Taking you back to the forecast in <span id='cd'>5</span> seconds.</p>
+</div>
+</section></main>
+<script>
+(function(){
+var URL_="https://script.google.com/macros/s/AKfycbyXCImiET0RjQ6wtPw49HotZk73d25ZeyTi1yQqRc4kOF7mHMTIh9J529pMyNrBWm8HSg/exec",NAMES={"burke": "Burke Mt", "ascutney_north": "Ascutney North (NW PG launch)", "ascutney_south": "Ascutney South (South Launch)", "west_rutland": "West Rutland", "mt_tom": "Mt Tom", "mt_brace": "Mt Brace", "mohawk_trail": "Mohawk Trail (North Adams)", "greylock": "Mt Greylock", "sugarbush": "Sugarbush", "moosilauke": "Mt Moosilauke", "mt_washington": "Mt Washington", "morningside": "Morningside Flight Park", "wellfleet": "Our coastal site", "cannon": "Cannon Mt"};
+var f=document.getElementById('fr'),err=document.getElementById('err'),btn=document.getElementById('send');
+var q=new URLSearchParams(location.search),site=q.get('site');
+if(site&&f.site.querySelector("option[value='"+site.replace(/'/g,'')+"']"))f.site.value=site;
+var d=new Date();f.date.value=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+try{var me=JSON.parse(localStorage.getItem('fr_me')||'{}');if(me.name)f.name.value=me.name;if(me.email)f.email.value=me.email;}catch(e){}
+function bad(m){err.textContent=m;err.hidden=false;}
+f.addEventListener('submit',function(e){
+  e.preventDefault();err.hidden=true;
+  var v={name:f.name.value.trim(),email:f.email.value.trim(),date:f.date.value,site:f.site.value,notes:f.notes.value.trim()};
+  if(!v.name||!v.email||!v.date||!v.site||!v.notes)return bad('Please fill in every field.');
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v.email))return bad('Please enter a valid email address.');
+  if(!URL_)return bad('Flight reports are not switched on yet.');
+  try{localStorage.setItem('fr_me',JSON.stringify({name:v.name,email:v.email}));}catch(e){}
+  var body=new URLSearchParams({name:v.name,email:v.email,date:v.date,site:NAMES[v.site]||'Other',notes:v.notes,website:f.website.value});
+  btn.disabled=true;btn.textContent='Sending...';
+  fetch(URL_,{method:'POST',mode:'no-cors',body:body}).then(function(){
+    document.getElementById('formwrap').hidden=true;document.getElementById('thanks').hidden=false;
+    var n=5,cd=document.getElementById('cd'),t=setInterval(function(){n--;cd.textContent=n;if(n<=0){clearInterval(t);location.href='index.html';}},1000);
+  }).catch(function(){btn.disabled=false;btn.textContent='Submit';bad('Could not send - check your connection and try again.');});
+});
+})();
+</script></body></html>
