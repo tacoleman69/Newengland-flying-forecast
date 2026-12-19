@@ -1,0 +1,216 @@
+<!doctype html><html lang='en'><head><meta charset='utf-8'>
+<meta name='viewport' content='width=device-width,initial-scale=1'>
+<title>How to read the New England Flying Forecast</title>
+<link rel='icon' type='image/svg+xml' href='icon.svg'><style>
+.mcards{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:10px}
+.mc{background:#fff;border:1px solid #e5e7eb;border-radius:10px;padding:10px 14px;font-size:14px;line-height:1.45}
+.mc h3{margin:0;font-size:17px}.mc p{margin:6px 0}.mc .mt{margin:0 0 4px;color:#6b7280;font-size:13px}
+body{font-family:-apple-system,Segoe UI,Arial,sans-serif;margin:0;background:#f6f7f9;color:#1d2329;font-size:15px;line-height:1.45}
+header{background:#14261D;color:#FDEBD3;padding:12px 18px;display:flex;align-items:center;gap:14px}
+header img{width:56px;height:56px} header h1{margin:0;font-size:24px}
+header a{margin-left:auto;color:#FDEBD3;border:1px solid #FDEBD3;border-radius:6px;padding:6px 12px;text-decoration:none;font-size:14px}
+main{max-width:860px;margin:auto;padding:8px 18px 40px}
+section{background:#fff;border-radius:10px;box-shadow:0 1px 3px #0002;padding:16px 20px;margin:16px 0}
+h2{margin:0 0 10px;font-size:19px}
+p{margin:0 0 8px}
+.ex{display:flex;flex-wrap:wrap;gap:24px;align-items:flex-start}
+.box{width:170px;border-radius:8px;padding:8px;text-align:center;background:#2e9e4433;border:2px solid #2e9e44;font-size:13px}
+.box div{position:relative;padding:2px 0}
+.n{display:inline-block;width:20px;height:20px;border-radius:50%;background:#14261D;color:#fff;font-size:12px;font-weight:700;line-height:20px;text-align:center;margin-right:6px;flex:none}
+.box .n{position:absolute;left:-30px;top:2px}
+.list{flex:1 1 360px;list-style:none;margin:0;padding:0}
+.boxwrap{display:flex;align-items:flex-end}
+.callout{width:112px;margin:0 6px 20px 0;color:#1a73e8;font-size:14px;line-height:1.25;text-decoration:none;text-align:left}
+.callout svg{display:block;margin-top:2px;width:100%}
+@media (max-width:520px){.callout{width:80px;font-size:13px;margin-right:2px}}
+.taparea{display:block;position:relative;margin:4px -4px 0;padding:4px 4px 5px;border:2px dashed #1a73e8;border-radius:8px;color:inherit;text-decoration:none}
+.box .taparea .n{left:-26px}
+.list li{display:flex;margin:0 0 9px}
+.row{display:flex;align-items:center;gap:10px;margin:6px 0}
+.sw{min-width:92px;text-align:center;border-radius:5px;padding:3px 8px;font-weight:700;font-size:13px}
+.meter{height:9px;width:120px;background:#e5e7eb;border-radius:5px;overflow:hidden;flex:none}
+.meter div{height:100%}
+.gbar{display:grid;grid-template-columns:5fr 2fr 3fr 4fr;border-radius:6px;overflow:hidden;font-size:12px;font-weight:700;color:#fff;text-align:center;margin:6px 0 4px}
+.gbar div{padding:5px 0}
+.stripe{background:repeating-linear-gradient(45deg,#fff,#fff 6px,#fde2e2 6px,#fde2e2 12px);border:2px solid #9aa0a6}
+h3{font-size:16px;margin:18px 0 6px} h3 .n{margin-right:8px}
+.pop{background:#fff;border-radius:12px;box-shadow:0 2px 10px #0003;max-width:340px;margin:6px auto;padding:12px 16px;font-size:14px;line-height:1.45}
+.pop ul{margin:4px 0 8px 18px;padding:0}
+.popimg{width:100%;max-width:300px;display:block;margin:6px auto;border-radius:10px;box-shadow:0 2px 10px #0003}
+.pg{position:relative;width:700px;height:676px;margin:10px auto}
+.pg-img{position:absolute;left:200px;top:0;width:300px}
+.pg-img img{width:300px;display:block;border-radius:10px;box-shadow:0 2px 10px #0003}
+.pg-svg{position:absolute;left:0;top:0;pointer-events:none}
+.pg-t{position:absolute;font-size:13px;line-height:1.3;color:#4b5563}
+.pg-t b{color:#1a73e8;font-size:14px}
+.pg-b,.pg-list{display:none}
+@media (max-width:740px){.pg{width:auto;height:auto}.pg-img{position:relative;left:auto;width:min(300px,100%);margin:0 auto}.pg-img img{width:100%}
+.pg-svg,.pg-t{display:none}.pg-b{display:inline-block;position:absolute;transform:translate(-50%,-50%);margin:0;background:#1a73e8;box-shadow:0 0 0 2px #fff}.pg-list{display:block;margin-top:12px}.pg-list .n{background:#1a73e8}}
+</style></head><body>
+<header><img src='logo.svg' alt=''><h1>How to read this forecast</h1><a href='index.html'>Back to forecast</a></header>
+<main>
+
+<section><h2>One day box</h2>
+<p>Every site gets one box per day. Here's what each line means.</p>
+<div class='ex'>
+<div class='boxwrap'>
+<a href='#pie' class='callout'><b>Tap here</b> for the<br>pie chart<svg width='112' height='34' viewBox='0 0 112 34' aria-hidden='true'><path d='M4 6 C40 6 70 26 100 26' fill='none' stroke='#1a73e8' stroke-width='2.5'/><path d='M92 19 L104 26 L92 33' fill='none' stroke='#1a73e8' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'/></svg></a>
+<div class='box' style='margin-left:30px'>
+<div style='font-size:20px;font-weight:700'><span class='n'>1</span>2.95</div>
+<div><span class='n'>2</span>Leave work now!</div>
+<div><span class='n'>3</span>NW 6 mph</div>
+<div><span class='n'>4</span>TOL 6,200 ft</div>
+<div><span class='n'>5</span><span style='background:#2e7d32;color:#fff;border-radius:4px;padding:0 5px;font-weight:700'>B/S 11</span> smooth</div>
+<div style='color:#8b1a1a;font-size:12px'><span class='n'>6</span>Overdevelopment risk</div>
+<a href='#pie' class='taparea'><span class='n'>7</span><div class='meter' style='margin:4px auto 0'><div style='width:85%;background:hsl(102,75%,42%)'></div></div>models agree 85%</a>
+</div></div>
+<ol class='list'>
+<li><span class='n'>1</span><span><b>Lapse rate</b> - how fast the air cools as you climb. Higher = stronger thermals.</span></li>
+<li><span class='n'>2</span><span><b>The call</b> - what that number means (see the scale below).</span></li>
+<li><span class='n'>3</span><span><b>Wind at launch height</b> - direction it comes from and speed in mph, late morning to afternoon.</span></li>
+<li><span class='n'>4</span><span><b>Top of lift</b> - how high thermals should take you, in feet above the valley.</span></li>
+<li><span class='n'>5</span><span><b>Turbulence (B/S)</b> - green is smooth, red is rough (see below).</span></li>
+<li><span class='n'>6</span><span><b>Warnings</b> in red - wrong wind direction, too windy, rain, storms.</span></li>
+<li><span class='n'>7</span><span><b>Models agree</b> - how much the weather models agree. Green = confident, red = unsure. Tap it to see the agreement pie (<a href='#pie'>B below</a>).</span></li>
+</ol></div></section>
+
+<section><h2>Tap for more</h2>
+<p>Most things on the forecast open up when you tap them. Here's what you'll see.</p>
+
+<h3><span class='n'>A</span>Tap a day box &rarr; the day's weather</h3>
+<p>A pop-up with the plain-English story of that day at that site. Tap the &#10005; or outside it to close.</p>
+<div class='pop'>
+<div style='font-size:16px'><b>West Rutland &middot; Sat Dec 12</b></div>
+<div style='font-weight:700;margin:2px 0 8px'><span style='color:#2e7d32'>Flyable &middot; Good day to go fly</span>
+<div style='font-weight:400;font-size:13px'>Lapse rate <b>2.62</b> &middot; Top of lift <b>4,800 ft</b> &middot; <span style='background:#7cb342;color:#fff;border-radius:4px;padding:0 5px;font-weight:700'>B/S 8</span></div></div>
+<b>Weather</b>
+<ul><li><b>Morning:</b> SW 3&ndash;5 mph, light.</li><li><b>Midday:</b> SW 6&ndash;8 mph, good.</li><li><b>Afternoon:</b> WSW 8&ndash;10 mph, getting strong.</li>
+<li><b>Lift:</b> best around 1pm, top of lift about 4,800 ft, climbs about 400 ft/min.</li></ul>
+<div style='margin-top:8px;background:#f4f6f8;border-radius:8px;padding:6px 10px'><b>Bottom line:</b> Looks flyable: thermal 11am&ndash;3pm.</div>
+<div style='font-size:11px;color:#6b7280;margin-top:6px'>Example only - real pop-ups use that day's numbers.</div>
+</div>
+
+<h3 id='pie'><span class='n'>B</span>Tap the Models agree bar &rarr; the agreement pie</h3>
+<p>Tap the bar on any day box to open this.</p>
+<div class='pg'><div class='pg-img'><img src='guide_pie.png' alt='Example of the models agree pop-up' loading='lazy'><span class='n pg-b' style='left:18.3%;top:20.7%'>1</span><span class='n pg-b' style='left:33.3%;top:35.4%'>2</span><span class='n pg-b' style='left:57.5%;top:20.1%'>3</span><span class='n pg-b' style='left:98.0%;top:68.8%'>4</span><span class='n pg-b' style='left:5.0%;top:91.7%'>5</span></div><svg class='pg-svg' width='700' height='676' aria-hidden='true'><defs><marker id='pgah' viewBox='0 0 10 10' refX='9' refY='5' markerWidth='7' markerHeight='7' orient='auto'><path d='M0,0 L10,5 L0,10 z' fill='#1a73e8'/></marker></defs><path d='M176,99 L255.0,140.0' stroke='#1a73e8' stroke-width='2' fill='none' marker-end='url(#pgah)'/><path d='M176,184 L300.0,239.0' stroke='#1a73e8' stroke-width='2' fill='none' marker-end='url(#pgah)'/><path d='M524,69 L370.0,138.0' stroke='#1a73e8' stroke-width='2' fill='none' marker-end='url(#pgah)'/><path d='M524,454 L494.0,465.0' stroke='#1a73e8' stroke-width='2' fill='none' marker-end='url(#pgah)'/><path d='M176,609 L215.0,620.0' stroke='#1a73e8' stroke-width='2' fill='none' marker-end='url(#pgah)'/></svg><div class='pg-t' style='left:0;top:90px;width:170px;text-align:right'><b>Site launch direction</b><br>green = wind directions<br>that work for launch</div><div class='pg-t' style='left:0;top:175px;width:170px;text-align:right'><b>Wind direction</b><br>each model's wind<br>longer = stronger</div><div class='pg-t' style='left:530px;top:60px;width:170px'><b>Slices</b><br>how close the models<br>are on each thing</div><div class='pg-t' style='left:530px;top:445px;width:170px'><b>Table</b><br>the numbers<br>behind the slices</div><div class='pg-t' style='left:0;top:600px;width:170px;text-align:right'><b>Tap a model</b><br>to leave it out</div></div>
+<ol class='list pg-list'><li><span class='n'>1</span><span><b>Site launch direction</b> - green = wind directions that work for launch</span></li><li><span class='n'>2</span><span><b>Wind direction</b> - each model's wind (longer = stronger)</span></li><li><span class='n'>3</span><span><b>Slices</b> - how close the models are on each thing (center = average)</span></li><li><span class='n'>4</span><span><b>Table</b> - the numbers behind the slices</span></li><li><span class='n'>5</span><span><b>Tap a model</b> to leave it out</span></li></ol>
+
+<h3><span class='n'>C</span>Tap Details (or the site name) &rarr; everything about the site</h3>
+<ul style='margin:4px 0 0 18px;padding:0'>
+<li><b>Site notes</b> - launch and LZ heights, wind directions that work, local rules.</li>
+<li><b>&#9733; Best lately</b> - the model that's been closest to what really happened at that site (<a href='#models'>see below</a>).</li>
+<li><b>Point cast</b> - wind, top of lift and lift hour by hour, with a picker to switch models.</li>
+<li><b>How the day plays out</b> - morning to evening, best windows.</li>
+<li><b>Skew-Ts and model numbers</b> - every model's numbers side by side.</li>
+</ul>
+<p style='margin-top:6px'>Tap <b>Hide</b> to close it again.</p>
+</section>
+
+<section><h2>Lapse rate</h2>
+<p>(ground temp - temp at top of lift) / top of lift in thousands of feet.</p>
+<div class='row'><span class='sw' style='background:#2e9e4455'>2.8 +</span><span>Leave work now! <i style='color:#6b7280'>(Call in to work and tell them your grandmother died. Again.)</i></span></div>
+<div class='row'><span class='sw' style='background:#e8c21a55'>2.4 - 2.8</span>Good day to go fly</div>
+<div class='row'><span class='sw' style='background:#f08a2455'>2.0 - 2.4</span>Go to work</div>
+<div class='row'><span class='sw' style='background:#9aa0a655'>under 2.0</span>Pick a new sport</div>
+<div class='row'><span class='sw' style='background:#c7cbd155'>-</span>No usable lift</div>
+</section>
+
+<section><h2>Turbulence: the B/S number</h2>
+<p>Compares how strong the thermals are with how much the wind changes as you climb.
+Strong thermals in light, even wind = high number = smooth. Wind that tears thermals apart = low number = rough.</p>
+<div class='gbar'><div style='background:#c62828'>0-5</div><div style='background:#e08a00'>5-7</div>
+<div style='background:#7cb342'>7-10</div><div style='background:#2e7d32'>10+</div></div>
+<div class='row'><span class='sw' style='background:#c62828;color:#fff'>0-5</span><span><b>Turbulent.</b> Broken, punchy lift that's hard to stay in.</span></div>
+<div class='row'><span class='sw' style='background:#e08a00;color:#fff'>5-7</span><span><b>Some shear.</b> Workable but bumpy.</span></div>
+<div class='row'><span class='sw' style='background:#7cb342;color:#fff'>7-10</span><span><b>Good.</b> Thermals hold together.</span></div>
+<div class='row'><span class='sw' style='background:#2e7d32;color:#fff'>10+</span><span><b>Smooth.</b> Round, easy thermals.</span></div>
+</section>
+
+<section><h2>Models agree</h2>
+<p>The app checks six weather models. When they all tell the same story, trust the forecast more.</p>
+<div class='row'><div class='meter'><div style='width:90%;background:hsl(108,75%,42%)'></div></div>Green - models agree</div>
+<div class='row'><div class='meter'><div style='width:55%;background:hsl(66,75%,42%)'></div></div>Yellow - some disagreement</div>
+<div class='row'><div class='meter'><div style='width:20%;background:hsl(24,75%,42%)'></div></div>Red - models disagree, low confidence</div>
+</section>
+
+<section><h2>Wind at launch</h2>
+<div class='row'><span class='sw' style='background:#e5e7eb'>0-3 mph</span>Light</div>
+<div class='row'><span class='sw' style='background:#2e9e4433'>3-8 mph</span>Good</div>
+<div class='row'><span class='sw' style='background:#e8c21a55'>8-12 mph</span>Strong - flagged</div>
+<div class='row'><span class='sw' style='background:#c6282833'>over 12 mph</span>Too windy</div>
+<p style='margin-top:8px'>Each site also has its own good wind directions. Mt Tom has a lower limit (5-8 mph) because of the cliff.</p>
+</section>
+
+<section><h2>Soarable and Glass-off tags</h2>
+<p><span class='soar' style='background:#81c784;color:#0b3d0e'>Soarable 3h</span> Ridge soaring (West Rutland, Mt Tom): hours of steady wind from a direction the ridge takes, at a speed that soars - even with no thermals. Darker green = more hours. The time and wind under it are the best window.</p>
+<p><span class='soar' style='background:#fff;color:#1b5e20;border-style:dashed'>Maybe soarable 2h</span> Steady wind from the right direction, but just under the site's soaring minimum (West Rutland 3-4 mph). Soarable if the air is buoyant - worth a look, no email.</p>
+<p><span class='tag' style='border-color:#e08a00;color:#9a5b00'>Cross wind</span> Our coastal site: soarable, but the wind is cross to the beach (straight in is 70-90&deg;; 20-69&deg; or 91-110&deg; is cross). Expect it bumpier and harder to stay up.</p>
+<p><span class='soar' style='background:#e67e22;color:#fff;border-color:#b9570e'>&#127749; Glass-off likely</span> <span class='soar' style='background:#fff4e0;color:#9a4d00;border-color:#e67e22'>&#127749; Glass-off possible</span> Evening glass-off (Burke, West Rutland, Mt Tom, Ascutney South; Ascutney North shows "possible" - it's fickle): after a good heating day (lapse rate 2.0+), the last 2 hours before sunset look light (6 mph or less at launch), steady, dry and free of towering clouds. Glass-off is the widespread, gentle, buoyant evening lift that comes after a good day. Watch for big clouds building at sunset - a mellow glass-off can turn strong fast.</p>
+</section>
+
+<section><h2>Our coastal site</h2>
+<p>Our coastal site is dune soaring, not thermal flying, so it doesn't use the lapse rate. Instead the box shows how many hours, sunrise to sunset, the wind is the right direction (almost due east) and speed:</p>
+<div class='row'><span class='sw' style='background:#2e9e4455;min-width:92px'>Soar - full wing</span>6-15 mph for full-size wings.</div>
+<div class='row'><span class='sw' style='background:#e8c21a55;min-width:92px'>Soar - mini wing</span>15-20 mph for mini wings and parakites.</div>
+<p>It needs at least 2 hours in a row to count. The time under the wind is the best soaring window. Legal season there is October 2 to April 14; outside that it's shown as Out of season.</p>
+</section>
+
+<section><h2>Striped boxes and site order</h2>
+<div class='row'><span class='sw stripe' style='min-width:92px'>&nbsp;</span>Striped = not flyable that day (wind or rain). Still shown so you can go check.</div>
+<p style='margin-top:8px'>Sites are sorted best to worst: sites with a flyable day this week come first, then by lapse rate. <b>#1</b> is the top pick. A gray number means that site has no flyable day this week.</p>
+<p>Small red tags in a box say why a day fails, e.g. <i>Wrong wind</i>, <i>Too windy</i>. Open the site's details for the full story.</p>
+</section>
+
+<section><h2>Rain</h2>
+<p>A blue bar across the top of a box means rain between 7am and 4pm, with the hours it rains. Rain in the morning wets everything and kills the thermals, so a rain day is striped even if it clears up.</p>
+<div class='row'><span class='sw' style='background:#b5d4f4;color:#0c447c;min-width:92px'>Light rain</span>Under 0.10"</div>
+<div class='row'><span class='sw' style='background:#378add;color:#fff;min-width:92px'>Rain</span>0.10" to 0.30"</div>
+<div class='row'><span class='sw' style='background:#0c447c;color:#fff;min-width:92px'>Heavy rain</span>Over 0.30", or any hour over 0.10"</div>
+<p><i>Rain?</i> means only some of the models have rain, so it's iffy. The day isn't knocked out for that.</p>
+</section>
+
+<section><h2>Blown out</h2>
+<p>The app checks the wind 1,000 ft and 2,000 ft above launch during flying hours and shows launch &rarr; 1,000 ft &rarr; 2,000 ft.</p>
+<div class='row'><span class='sw' style='background:#c62828;color:#fff;min-width:92px'>Blown out</span>15 mph or more up there, or 10 mph or more stronger than at launch. Day is striped.</div>
+<div class='row'><span class='sw' style='background:#fff4c2;color:#6b4e00;min-width:92px'>Picks up aloft</span>7-10 mph stronger than at launch. Be careful climbing out.</div>
+<p>Days 5-7 are shown lighter: forecasts that far out are much less reliable. The numbers are calculated the same way.</p>
+</section>
+
+<section id='models'><h2>The weather models</h2>
+<p><b>Detail</b> is how far apart the model's grid points are - smaller sees more of the terrain.</p>
+<p>The app reads six weather models. Each one has its strengths. They all get re-checked every hour, but a model only changes when it puts out a new run.</p>
+<div class='pop' style='max-width:none;margin:8px 0 14px'><b>Which model when</b>
+<div class='row' style='margin-top:6px'><span class='sw' style='background:#2e9e4433;min-width:92px'>Today</span>RRFS + HRRR</div>
+<div class='row'><span class='sw' style='background:#e8c21a44;min-width:92px'>Tomorrow</span>RRFS + GEM, HRRR if it reaches</div>
+<div class='row'><span class='sw' style='background:#e5e7eb;min-width:92px'>3-7 days</span>ECMWF + GFS + ICON - trends only</div></div>
+<div class='mcards'>
+<div class='mc'><h3>RRFS</h3><p class='mt'>NOAA's new model, replacing the HRRR</p>
+<p><b>Detail:</b> about 2 miles - sees individual ridges<br><b>Updates:</b> every hour<br><b>Looks ahead:</b> about 3.5 days</p>
+<p><b>Best for:</b> today through day 2: thermals, top of lift, wind on the ridges, pop-up showers.</p>
+<p><b>Watch out:</b> brand new and still being tuned, so it can have off days.</p></div>
+<div class='mc'><h3>HRRR</h3><p class='mt'>NOAA's short-range model</p>
+<p><b>Detail:</b> about 2 miles - sees individual ridges<br><b>Updates:</b> every hour<br><b>Looks ahead:</b> 18 hours (2 days on some runs)</p>
+<p><b>Best for:</b> today and tomorrow morning: thermals, top of lift, ridge wind, afternoon showers and storms.</p>
+<p><b>Watch out:</b> gets jumpy at the far end of its range. A day it only partly covers doesn't count. Being retired - it drops off on its own when it's gone.</p></div>
+<div class='mc'><h3>GFS</h3><p class='mt'>The main US global model</p>
+<p><b>Detail:</b> about 8 miles - smooths the mountains out<br><b>Updates:</b> 4 times a day<br><b>Looks ahead:</b> up to 16 days</p>
+<p><b>Best for:</b> spotting trends and fronts 3-7 days out.</p>
+<p><b>Watch out:</b> doesn't really see the terrain, so wind at launch and top of lift can be off.</p></div>
+<div class='mc'><h3>ECMWF</h3><p class='mt'>The European model (Windy's default)</p>
+<p><b>Detail:</b> about 15 miles here - big-picture model<br><b>Updates:</b> 4 times a day<br><b>Looks ahead:</b> about 15 days</p>
+<p><b>Best for:</b> timing of fronts and the overall pattern 3-10 days out. Often the best long-range model.</p>
+<p><b>Watch out:</b> too coarse for site-level wind and thermal detail.</p></div>
+<div class='mc'><h3>ICON</h3><p class='mt'>The German global model</p>
+<p><b>Detail:</b> about 8 miles here<br><b>Updates:</b> 4 times a day<br><b>Looks ahead:</b> about 7 days</p>
+<p><b>Best for:</b> a good second opinion on the pattern, cloud cover and temperature.</p>
+<p><b>Watch out:</b> also smooths the mountains, so treat launch wind as a rough guide.</p></div>
+<div class='mc'><h3>GEM</h3><p class='mt'>The Canadian model</p>
+<p><b>Detail:</b> about 1.5 miles near the Canadian border for the first 2 days, coarser after<br><b>Updates:</b> 2-4 times a day<br><b>Looks ahead:</b> about 10 days</p>
+<p><b>Best for:</b> northern New England in the short range, and winter rain and snow.</p>
+<p><b>Watch out:</b> its fine detail ends after 2 days, then it's a big-picture model.</p></div>
+</div>
+<h3>&#9733; Best lately</h3>
+<p>Every evening the app checks how each model did at each site: the high temperature against the nearest weather station, and wind and top of lift against the newest model data. The model that's been closest over the last 3 weeks gets the <span style='background:#fff4c2;color:#6b4e00;border:1px solid #e8c21a;border-radius:4px;padding:0 5px;font-weight:700'>&#9733; Best lately</span> tag in that site's Details, and a &#9733; in the point cast model picker. It needs a week of checks before it shows. It's a hint only - it doesn't change any rating.</p>
+</section>
+
+</main></body></html>
